@@ -30,7 +30,11 @@ def main():
     ap.add_argument("--language", default="en")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--out", default="benchmark")
+    ap.add_argument("--repeats", type=int, default=3,
+                    help="transcriptions per model (timing is summarized across repeats; default 3)")
     a = ap.parse_args()
+
+    import statistics
 
     import whisper
 
@@ -42,24 +46,38 @@ def main():
         t0 = time.perf_counter()
         model = whisper.load_model(name, device=a.device)
         load_s = time.perf_counter() - t0
-        run_dir, meta = transcribe(a.audio, model_name=name, language=a.language, device=a.device,
-                                   out_root=out_root / "runs", model=model)
-        hyp = (run_dir / "transcript_raw.txt").read_text(encoding="utf-8")
-        sc = score(reference, hyp)
-        (run_dir / "wer.json").write_text(json.dumps(sc, ensure_ascii=False, indent=2), encoding="utf-8")
+        times, texts, first = [], [], None
+        for rep in range(a.repeats):
+            run_dir, meta = transcribe(a.audio, model_name=name, language=a.language, device=a.device,
+                                       out_root=out_root / "runs", model=model,
+                                       load_seconds=load_s if rep == 0 else None)
+            hyp = (run_dir / "transcript_raw.txt").read_text(encoding="utf-8")
+            sc = score(reference, hyp)
+            (run_dir / "wer.json").write_text(json.dumps(sc, ensure_ascii=False, indent=2), encoding="utf-8")
+            times.append(meta["inference_seconds"])
+            texts.append(hyp)
+            if first is None:
+                first = (run_dir, meta, sc)
+        run_dir, meta, sc = first
+        audio_s = meta["audio_duration_seconds"]
+        mean_t = statistics.mean(times)
         rows.append({
             "model": name,
             "wer": sc["wer"], "substitutions": sc["substitutions"], "deletions": sc["deletions"],
             "insertions": sc["insertions"], "reference_words": sc["reference_words"],
+            "identical_output_across_repeats": len(set(texts)) == 1,
             "model_load_seconds": round(load_s, 2),
-            "inference_seconds": meta["inference_seconds"],
-            "audio_seconds": meta["audio_duration_seconds"],
-            "rtf": meta["real_time_factor"],
-            "run_dir": run_dir.name,
+            "repeats": a.repeats,
+            "inference_seconds_mean": round(mean_t, 3),
+            "inference_seconds_min": round(min(times), 3),
+            "inference_seconds_max": round(max(times), 3),
+            "audio_seconds": audio_s,
+            "rtf_mean": round(mean_t / audio_s, 4) if audio_s else None,
+            "first_run_dir": run_dir.name,
         })
         print(f"{name:>6}: WER={sc['wer']} (S={sc['substitutions']} D={sc['deletions']} I={sc['insertions']} "
-              f"N={sc['reference_words']}) load={load_s:.1f}s inference={meta['inference_seconds']}s "
-              f"RTF={meta['real_time_factor']}")
+              f"N={sc['reference_words']}) load={load_s:.1f}s inference mean={mean_t:.2f}s "
+              f"[{min(times):.2f}-{max(times):.2f}] identical={len(set(texts)) == 1}")
         del model
 
     with open(out_root / "comparison.csv", "w", newline="", encoding="utf-8") as f:

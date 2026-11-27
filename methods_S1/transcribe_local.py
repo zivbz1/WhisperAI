@@ -92,10 +92,12 @@ def new_run_dir(out_root, label=None):
 
 
 def transcribe(source, model_name="small", language="en", task="transcribe", device="cpu",
-               out_root="transcripts_raw", temperature=0.0, coded_id=None, model=None):
+               out_root="transcripts_raw", temperature=0.0, coded_id=None, model=None,
+               load_seconds=None):
     """Run one transcription and save the unedited output plus the execution record.
 
-    Returns (run_dir, metadata). If a loaded model is passed, model loading is skipped.
+    Returns (run_dir, metadata). If a loaded model is passed, model loading is skipped
+    and the caller should pass the measured load_seconds (otherwise it is recorded as None).
     """
     import whisper
 
@@ -105,10 +107,10 @@ def transcribe(source, model_name="small", language="en", task="transcribe", dev
     if task not in ("transcribe", "translate"):
         raise ValueError("task must be 'transcribe' or 'translate'")
 
-    t0 = time.perf_counter()
     if model is None:
+        t0 = time.perf_counter()
         model = whisper.load_model(model_name, device=device)
-    load_seconds = time.perf_counter() - t0
+        load_seconds = time.perf_counter() - t0
 
     settings = {"language": language, "task": task, "temperature": temperature,
                 "fp16": device != "cpu", "verbose": False}
@@ -133,7 +135,7 @@ def transcribe(source, model_name="small", language="en", task="transcribe", dev
         "model": model_name,
         "decoding": settings,
         "detected_or_specified_language": result.get("language"),
-        "model_load_seconds": round(load_seconds, 3),
+        "model_load_seconds": None if load_seconds is None else round(load_seconds, 3),
         "inference_seconds": round(inference_seconds, 3),
         "real_time_factor": round(inference_seconds / duration, 4) if duration else None,
         "n_segments": len(result.get("segments", [])),
