@@ -1,0 +1,11 @@
+# Install PyTorch first, using the official selector for your OS and CPU/CUDA setup:
+#   https://pytorch.org/get-started/locally/
+# Then install the pinned Whisper release used in the protocol. This release is
+# distributed as source only and its build needs pkg_resources, which setuptools
+# 81+ no longer provides. Install in two steps:
+#   python -m pip install "setuptools<81" wheel
+#   python -m pip install --no-build-isolation -r requirements-protocol.txt
+openai-whisper==20240930
+# ffmpeg (with ffprobe) must be installed separately and visible on PATH.
+# After installation, archive the fully resolved environment:
+#   python -m pip freeze > requirements-resolved.txt
