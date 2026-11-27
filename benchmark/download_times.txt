@@ -1,0 +1,4 @@
+tiny download_s 9.9
+base download_s 18.3
+small download_s 53.3
+turbo download_s 191.8

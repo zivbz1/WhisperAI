@@ -1,0 +1,5 @@
+model,wer,substitutions,deletions,insertions,reference_words,identical_output_across_repeats,model_load_seconds,repeats,inference_seconds_mean,inference_seconds_min,inference_seconds_max,audio_seconds,rtf_mean,first_run_dir
+tiny,0.094488,8,3,1,127,True,0.26,3,2.688,1.817,4.078,46.165333,0.0582,20261127T075457102500Z_tiny
+base,0.086614,6,3,2,127,True,0.54,3,5.238,4.268,6.617,46.165333,0.1135,20261127T075506951950Z_base
+small,0.007874,0,1,0,127,True,2.12,3,19.112,12.043,26.262,46.165333,0.414,20261127T075533931695Z_small
+turbo,0.015748,0,2,0,127,True,7.54,3,43.942,41.116,45.971,46.165333,0.9518,20261127T075713594872Z_turbo

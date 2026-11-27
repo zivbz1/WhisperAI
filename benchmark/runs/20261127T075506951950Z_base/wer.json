@@ -1,0 +1,16 @@
+{
+  "wer": 0.086614,
+  "substitutions": 6,
+  "deletions": 3,
+  "insertions": 2,
+  "hits": 118,
+  "reference_words": 127,
+  "hypothesis_words": 126,
+  "normalization": {
+    "unicode": "NFKC",
+    "apostrophes_unified": true,
+    "lowercase": true,
+    "remove_punctuation": true,
+    "contractions": "kept as written (I'm and I am differ)"
+  }
+}

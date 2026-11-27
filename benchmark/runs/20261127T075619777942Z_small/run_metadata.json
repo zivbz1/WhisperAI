@@ -1,0 +1,31 @@
+{
+  "input_coded_id": "test",
+  "input_sha256": "370e3d5292a31ca4fd1c697f5db7a9b84ef5a44988eeea895e6457fc6c847421",
+  "audio_duration_seconds": 46.165333,
+  "model": "small",
+  "decoding": {
+    "language": "en",
+    "task": "transcribe",
+    "temperature": 0.0,
+    "fp16": false,
+    "verbose": false
+  },
+  "detected_or_specified_language": "en",
+  "model_load_seconds": null,
+  "inference_seconds": 19.032,
+  "real_time_factor": 0.4123,
+  "n_segments": 10,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "cpu_count": 8,
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "openai_whisper": "20240930",
+    "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "device": "cpu",
+    "torch_threads": 8
+  },
+  "run_utc": "2026-11-27T07:56:19.930791+00:00"
+}

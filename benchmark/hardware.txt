@@ -1,0 +1,9 @@
+Workstation used for the benchmark run (27 Nov 2026)
+CPU: Intel Core Ultra 7 268V (8 cores), CPU-only inference (8 torch threads)
+RAM: 32 GB
+GPU: Intel Arc 140V (not used; no CUDA)
+OS: Windows 11 Pro (10.0.26300)
+Python 3.12.10, torch 2.15.0+cpu, openai-whisper 20240930, ffmpeg 8.1.2
+Install: uv venv + torch CPU wheel ~39 s; openai-whisper (setuptools<81, --no-build-isolation) ~17 s
+Model downloads (s): tiny 9.9, base 18.3, small 53.3, turbo 191.8
+Reference: test_reference_ZBZ_27.11.26 (Z.B.-Z. listening; second listens by M.H.-E./T.L. pending)

@@ -1,0 +1,12 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+  "cpu_count": 8,
+  "torch": "2.15.0+cpu",
+  "cuda_available": false,
+  "openai_whisper": "20240930",
+  "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "device": "cpu",
+  "torch_threads": 8
+}
