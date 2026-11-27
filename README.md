@@ -23,6 +23,8 @@ Earlier tutorial version (preprint): https://osf.io/preprints/osf/9fue8 · OSF p
 - `test_utilities.py` - offline tests of the scoring and checksum utilities.
 - `requirements-protocol.txt` - pinned Whisper release (`openai-whisper==20240930`).
 
+**Benchmark outputs** (`benchmark/`): the reference transcript prepared by listening, the model comparison (WER, inference time, real-time factor) and the run records underlying Table 3 of the protocol.
+
 See `methods_S1/README.md` for setup and usage. Note that `openai-whisper==20240930` must be installed with `setuptools<81` and `--no-build-isolation`.
 
 ## Contact

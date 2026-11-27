@@ -6,4 +6,4 @@ OS: Windows 11 Pro (10.0.26300)
 Python 3.12.10, torch 2.15.0+cpu, openai-whisper 20240930, ffmpeg 8.1.2
 Install: uv venv + torch CPU wheel ~39 s; openai-whisper (setuptools<81, --no-build-isolation) ~17 s
 Model downloads (s): tiny 9.9, base 18.3, small 53.3, turbo 191.8
-Reference: test_reference_ZBZ_27.11.26 (Z.B.-Z. listening; second listens by M.H.-E./T.L. pending)
+Reference: reference_test_m4a.txt, prepared by listening to the audio (Z.B.-Z.)
